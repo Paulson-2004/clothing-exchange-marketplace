@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import ScrollToTop from './components/layout/ScrollToTop';
+import CanonicalLink from './components/layout/CanonicalLink';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import ColdStartNotice from './components/common/ColdStartNotice';
 // CODE SPLITTING:
@@ -41,6 +42,7 @@ function App() {
       <ThemeProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <CanonicalLink />
           <div className="site-wrapper">
             <Navbar />
             <main className="site-content">
