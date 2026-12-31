@@ -35,8 +35,18 @@ In production, ensure the following environment variables are set securely on yo
 - `NODE_ENV=production`
 - `MONGO_URI` (Points to a production cluster, e.g., MongoDB Atlas)
 - `JWT_SECRET` (A strong, randomly generated string)
-- `FRONTEND_URL` (The URL of your deployed frontend, required for CORS configuration)
+- `CLIENT_URL` (The origin of your deployed frontend, required for CORS. Separate several origins with commas)
 - Cloudinary credentials
+
+## Custom Domain
+
+`https://rewear.paulsonj.me` is a second address of the same Vercel project. `https://rewear-swap.vercel.app` stays online and does not redirect.
+
+- **Cloudflare DNS:** one `CNAME` record `rewear`, "DNS only", with the target that Vercel shows for the project. Vercel issues the certificate.
+- **Render:** `CLIENT_URL` lists both origins: `https://rewear-swap.vercel.app,https://rewear.paulsonj.me`
+- **Login:** the session cookie belongs to the API address on `onrender.com`, not to `paulsonj.me`, so other subdomains never receive it. It is a third-party cookie on both frontend addresses, and a browser that blocks those cannot stay logged in on either.
+- **Canonical address:** set for each page in `frontend/src/components/layout/CanonicalLink.jsx`.
+- **To undo:** first deploy the `vercel.app` origin in `CanonicalLink.jsx` and the README. Then remove the DNS record, the domain in the Vercel project and the second origin.
 
 ## Analytics
 

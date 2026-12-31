@@ -4,7 +4,7 @@ ReWear is a web app for exchanging clothing. Instead of buying and selling, user
 
 ## Live Demo
 
-- **Frontend:** https://rewear-swap.vercel.app/
+- **Frontend:** https://rewear.paulsonj.me/ (alternate: https://rewear-swap.vercel.app/)
 - **Backend API:** https://clothing-exchange-marketplace.onrender.com
 
 ## Screenshots
