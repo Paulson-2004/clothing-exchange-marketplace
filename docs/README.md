@@ -11,5 +11,6 @@ Welcome to the ReWear documentation. This directory contains all technical and o
 - **[Database Schema](database.md)**: MongoDB collections and data models.
 - **[Development Guide](development.md)**: Testing, styling, routing, and developer workflows.
 - **[Deployment](deployment.md)**: Instructions for deploying to production (Render/Vercel).
+- **[Known Limitations](known-limitations.md)**: Behaviour that is known and not fixed.
 - **[FAQ](faq.md)**: Frequently asked technical questions.
 - **[Recent Changes](recent-changes.md)**: Log of major architectural and design updates.
