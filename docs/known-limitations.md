@@ -4,7 +4,7 @@
 
 **Status:** known, not fixed. It existed before the custom domain was added and is the same on both frontend addresses.
 
-**What happens:** signing in succeeds, but after a reload or on the next request to the API the user is signed out again.
+**What happens:** signing in succeeds and the page looks signed in. Requests that need a login are then answered with `401`, because the browser does not send the cookie. After a reload the app shows the user as signed out.
 
 **Why:** the frontend (`rewear.paulsonj.me` or `rewear-swap.vercel.app`) and the API (`clothing-exchange-marketplace.onrender.com`) are on different sites. The session is an `HttpOnly` cookie of the API address, so the browser treats it as a third-party cookie. `SameSite=None; Secure` allows such a cookie, but a browser may still refuse to send it.
 
